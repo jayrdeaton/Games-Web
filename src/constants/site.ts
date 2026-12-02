@@ -69,7 +69,7 @@ export type TasticGame = StoreLinks & {
   games?: PackGame[]
 }
 
-/** HexFleet first, then the Tastic games alphabetically, Hangman ahead of CardTastic since it's becoming AlphaTastic (Jay, 2026-11-20).
+/** HexFleet first, then the Tastic games alphabetically (Jay, 2026-11-20; AlphaTastic was Hangman until 2026-11-25).
  *  Every surface lists the games in this order, and so does the preview card (scripts/og-image.html). */
 export const TASTIC_GAMES: TasticGame[] = [
   {
@@ -83,15 +83,23 @@ export const TASTIC_GAMES: TasticGame[] = [
     platforms: { ios: 'https://apps.apple.com/app/id6836124551', android: 'soon' }
   },
   {
-    slug: 'hangman',
-    name: 'Hangman',
+    slug: 'alphatastic',
+    name: 'AlphaTastic',
     author: AUTHORS.jay,
-    storeName: 'HangmanTastic',
-    description: 'The classic word-guessing game. 19k+ puzzles across 50+ packs, hand-drawn art, and Pass & Play with friends.',
+    storeName: 'AlphaTastic',
+    description: 'Four word games in one: Hangman, Word Search, Jumble and Cryptogram. 19k+ puzzles across 50+ packs, hand-drawn art, and Pass & Play with friends.',
     icon: GAME_ICONS.hangman,
-    repo: 'https://github.com/jayrdeaton/Hangman',
-    origin: 'https://hangman-teal-psi.vercel.app',
-    platforms: { ios: 'soon', android: 'soon' }
+    repo: 'https://github.com/jayrdeaton/AlphaTastic',
+    origin: 'https://alphatastic.vercel.app',
+    platforms: { ios: 'soon', android: 'soon' },
+    // Hangman until 2026-11-25
+    formerSlugs: ['hangman'],
+    games: [
+      { name: 'Hangman', path: 'loadout/hangman' },
+      { name: 'Word Search', path: 'loadout/wordsearch' },
+      { name: 'Jumble', path: 'loadout/jumble' },
+      { name: 'Cryptogram', path: 'loadout/cryptogram' }
+    ]
   },
   {
     slug: 'cardtastic',

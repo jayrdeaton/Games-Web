@@ -22,7 +22,7 @@
         <ul :class="list">
           <li>Game progress, settings, stats, and achievements</li>
           <li>Player profiles: the names and colors you choose</li>
-          <li>Puzzle packs you create in HangmanTastic</li>
+          <li>Puzzle packs you create in AlphaTastic</li>
         </ul>
         <p :class="body" class="mt-3">On iPhone and iPad, player profiles are shared between the Tastic games installed on the same device, using an App Group (an iOS feature that lets apps from the same developer share storage on that device). On the web, the games on this site share player profiles through your browser's storage for this site. Either way, profiles stay on your device, except the details the two sections below list, sent only when you use those features.</p>
         <p :class="body" class="mt-3">Deleting a game deletes its data, and shared profiles are removed once every Tastic game is deleted from the device. On the web, clearing your browser data for this site removes everything the games saved.</p>
@@ -78,7 +78,7 @@
 
       <section :class="section">
         <h2 :class="heading">Files You Share</h2>
-        <p :class="body">HangmanTastic can export puzzle packs and progress backups as files. A file is only created when you ask for one, and it goes only where you send it.</p>
+        <p :class="body">AlphaTastic can export puzzle packs and progress backups as files. A file is only created when you ask for one, and it goes only where you send it.</p>
       </section>
 
       <section :class="section">

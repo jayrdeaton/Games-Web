@@ -302,9 +302,8 @@ describe('site content', () => {
     for (const u of all.match(/"(https?:[^"]+)"/g) ?? []) expect(u).toMatch(/^"https:\/\//)
   })
 
-  it('lists HexFleet first, then the Tastic games with Hangman ahead of CardTastic', () => {
-    // Hangman is becoming AlphaTastic (Jay, 2026-11-20); the preview card's icons and the other sites follow this order
-    expect(TASTIC_GAMES.map((g) => g.name)).toEqual(['HexFleet', 'Hangman', 'CardTastic', 'DuelTastic', 'PuckTastic'])
+  it('lists HexFleet first, then the Tastic games alphabetically', () => {
+    expect(TASTIC_GAMES.map((g) => g.name)).toEqual(['HexFleet', 'AlphaTastic', 'CardTastic', 'DuelTastic', 'PuckTastic'])
     const card = readFileSync('scripts/og-image.html', 'utf-8')
     expect([...card.matchAll(/og-icons\/(\w+)\.png/g)].map((m) => m[1])).toEqual(TASTIC_GAMES.map((g) => g.slug))
   })
