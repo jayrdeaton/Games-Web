@@ -18,6 +18,11 @@ describe('invite links', () => {
     expect(assetLinks([{ ...hexfleet, androidFingerprints: [fingerprint] }])).toEqual([{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: 'com.jayrdeaton.HexFleet', sha256_cert_fingerprints: [fingerprint] } }])
   })
 
+  it("gives every Android app's keys as Play Console shows them: 32 upper-case hex pairs", () => {
+    for (const game of ONLINE_GAMES) for (const fingerprint of game.androidFingerprints) expect(fingerprint).toMatch(/^[0-9A-F]{2}(:[0-9A-F]{2}){31}$/)
+    expect(assetLinks([hexfleet])[0]?.target.sha256_cert_fingerprints).toHaveLength(2)
+  })
+
   it('shows every invite the one prerendered page, ahead of the game proxies', () => {
     const routes = [...inviteRoutes(ONLINE_GAMES), ...vercelRoutes(TASTIC_GAMES)]
     const first = (path: string) => routes.find((r) => new RegExp(r.src).test(path))

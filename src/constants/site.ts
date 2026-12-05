@@ -193,7 +193,8 @@ export const ONLINE_GAMES: OnlineGame[] = [
     bundleId: 'com.jayrdeaton.HexFleet',
     androidPackage: 'com.jayrdeaton.HexFleet',
     get: { ios: 'https://apps.apple.com/app/id6836124551', android: 'soon' },
-    androidFingerprints: []
+    // Play App Signing's key (every install from Play), then EAS's upload key (preview builds from outside Play)
+    androidFingerprints: ['1C:67:78:08:40:03:1A:6F:5C:59:72:38:C7:A3:AC:F8:ED:62:F0:84:52:3B:DE:7A:62:96:BC:6F:FF:A8:9B:CC', '69:BA:66:A2:2F:F5:06:39:18:53:0C:7A:56:E8:69:83:ED:4D:4D:9A:EA:52:4F:91:89:F9:40:99:59:3E:54:7F']
   }
 ]
 
