@@ -80,7 +80,7 @@ export const TASTIC_GAMES: TasticGame[] = [
     description: 'Turn-based starship battles on a hex grid. Plan in secret, then watch every shot play out at once. Take on the CPU, pass the screen, or challenge a friend online.',
     icon: GAME_ICONS.hexfleet,
     origin: 'https://hexfleet.vercel.app',
-    platforms: { ios: 'https://apps.apple.com/app/id6836124551', android: 'soon' }
+    platforms: { ios: 'https://apps.apple.com/app/id6836124551', android: 'https://play.google.com/store/apps/details?id=com.jayrdeaton.HexFleet' }
   },
   {
     slug: 'alphatastic',
@@ -110,7 +110,7 @@ export const TASTIC_GAMES: TasticGame[] = [
     icon: GAME_ICONS.cardtastic,
     repo: 'https://github.com/jayrdeaton/CardTastic',
     origin: 'https://cardtastic-web.vercel.app',
-    platforms: { ios: 'soon', android: 'soon' },
+    platforms: { ios: 'https://apps.apple.com/app/id6824391634', android: 'https://play.google.com/store/apps/details?id=com.infinitetoken.cardtastic' },
     // Solitaire until 2026-11-11
     formerSlugs: ['solitaire']
   },
@@ -123,7 +123,7 @@ export const TASTIC_GAMES: TasticGame[] = [
     icon: GAME_ICONS.dueltastic,
     repo: 'https://github.com/jayrdeaton/DuelTastic',
     origin: 'https://dueltastic.vercel.app',
-    platforms: { ios: 'https://apps.apple.com/app/id6834025841', android: 'soon' },
+    platforms: { ios: 'https://apps.apple.com/app/id6834025841', android: 'https://play.google.com/store/apps/details?id=com.infinitetoken.dueltastic' },
     // LightCycles (as Trap) and Snake were apps of their own until 2026-11-11
     games: [
       { name: 'Trap', path: 'loadout/trap', formerSlug: 'lightcycles' },
@@ -141,8 +141,8 @@ export const TASTIC_GAMES: TasticGame[] = [
     icon: GAME_ICONS.pucktastic,
     repo: 'https://github.com/jayrdeaton/PuckTastic',
     origin: 'https://pucktastic.vercel.app',
-    // The BoxHockey app grown into four games (2026-11-11), so it keeps BoxHockey's App Store listing
-    platforms: { ios: 'https://apps.apple.com/app/id6824717751', android: 'soon' },
+    // The BoxHockey app grown into four games (2026-11-11), so it keeps BoxHockey's App Store and Google Play listings
+    platforms: { ios: 'https://apps.apple.com/app/id6824717751', android: 'https://play.google.com/store/apps/details?id=com.infinitetoken.boxhockey' },
     // Box Hockey was an app of its own until 2026-11-11; Air Hockey and Paddles (Pong's successor) were coming soon
     games: [
       { name: 'Box Hockey', path: 'loadout/boxhockey', formerSlug: 'boxhockey' },
@@ -211,12 +211,23 @@ export type OtherApp = StoreLinks & {
   icon: AppIconImage
   /** Its own site: these aren't proxied under /<slug>/ */
   url: `https://${string}`
-  repo: string
+  /** Its public source. Left out while the repository is private (How Big?'s), and the card then has no Source button */
+  repo?: string
 }
 
-/** Infinite Token apps that aren't Tastic games. They don't share player profiles, and each has its own site, privacy
- *  policy and support page, so their cards link out and the privacy and support pages here leave them out. */
+/** Infinite Token apps that aren't Tastic games, alphabetically. They don't share player profiles, and each has its own
+ *  site, privacy policy and support page, so their cards link out and the privacy and support pages here leave them out.
+ *  How Big? isn't a game at all, but Jay put it here beside Swirlio (2026-12-16: "it fits more with swirlio"). */
 export const MORE_TO_PLAY: OtherApp[] = [
+  {
+    name: 'How Big?',
+    author: AUTHORS.jay,
+    description: 'Is Texas bigger than France? Lay any country, state, city, lake, sea or national park over another at its true size on a real map, then drag it anywhere in the world.',
+    icon: GAME_ICONS.howbig,
+    url: 'https://howbig.infinitetoken.com',
+    // No repo: How Big?'s is private
+    platforms: { ios: 'https://apps.apple.com/app/id6842981156', android: 'soon' }
+  },
   {
     name: 'Swirlio',
     author: AUTHORS.jay,

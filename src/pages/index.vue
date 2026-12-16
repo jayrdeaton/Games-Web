@@ -126,7 +126,7 @@
             <div class="mt-auto flex flex-col gap-5">
               <div class="flex flex-wrap gap-3">
                 <a :href="app.url" target="_blank" rel="noopener" :class="primaryButton">Play</a>
-                <a :href="app.repo" target="_blank" rel="noopener" :class="secondaryButton">Source</a>
+                <a v-if="app.repo" :href="app.repo" target="_blank" rel="noopener" :class="secondaryButton">Source</a>
               </div>
               <PlatformChips :platforms="{ web: app.url, ...app.platforms }" :name="app.name" class="text-zinc-400" />
             </div>
