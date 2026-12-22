@@ -226,7 +226,7 @@ export const MORE_TO_PLAY: OtherApp[] = [
     icon: GAME_ICONS.howbig,
     url: 'https://howbig.infinitetoken.com',
     // No repo: How Big?'s is private
-    platforms: { ios: 'https://apps.apple.com/app/id6842981156', android: 'soon' }
+    platforms: { ios: 'https://apps.apple.com/app/id6842981156', android: 'https://play.google.com/store/apps/details?id=com.infinitetoken.HowBig' }
   },
   {
     name: 'Swirlio',
