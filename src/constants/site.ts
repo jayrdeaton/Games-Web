@@ -88,7 +88,7 @@ export const TASTIC_GAMES: TasticGame[] = [
     author: AUTHORS.jay,
     storeName: 'AlphaTastic',
     description: 'Four word games in one: Hangman, Word Search, Jumble and Cryptogram. 19k+ puzzles across 50+ packs, hand-drawn art, and Pass & Play with friends.',
-    icon: GAME_ICONS.hangman,
+    icon: GAME_ICONS.alphatastic,
     repo: 'https://github.com/jayrdeaton/AlphaTastic',
     origin: 'https://alphatastic.vercel.app',
     platforms: { ios: 'soon', android: 'soon' },
