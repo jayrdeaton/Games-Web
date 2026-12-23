@@ -102,6 +102,24 @@ export const TASTIC_GAMES: TasticGame[] = [
     ]
   },
   {
+    slug: 'atlastastic',
+    name: 'AtlasTastic',
+    author: AUTHORS.jay,
+    storeName: 'AtlasTastic',
+    description: 'Five map games in one, on a real globe: Puzzle, Place, Find, Compare and Shape. Learn the states, a continent, or the whole world.',
+    icon: GAME_ICONS.atlastastic,
+    // No repo: AtlasTastic's is private
+    origin: 'https://atlastastic.vercel.app',
+    platforms: { ios: 'soon', android: 'soon' },
+    games: [
+      { name: 'Puzzle', path: 'loadout/puzzle' },
+      { name: 'Place', path: 'loadout/place' },
+      { name: 'Find', path: 'loadout/find' },
+      { name: 'Compare', path: 'loadout/compare' },
+      { name: 'Shape', path: 'loadout/shape' }
+    ]
+  },
+  {
     slug: 'cardtastic',
     name: 'CardTastic',
     author: AUTHORS.jay,

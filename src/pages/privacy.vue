@@ -13,7 +13,7 @@
 
       <section :class="section">
         <p :class="body">This policy covers the Tastic games made by {{ SITE.company.name }} ({{ storeNames }}) on iPhone, iPad, Android, and the web, and this website, games.infinitetoken.com, including its 6502 cartridge pages.</p>
-        <p :class="body" class="mt-3">The short version: the games don't sell or share your personal information, and there's no sign-in, no ads, and no tracking. The only analytics are the update totals described under Game Updates. What you save in a game stays on your device, except what's needed when you choose to play a friend online in HexFleet or play a daily deal in CardTastic.</p>
+        <p :class="body" class="mt-3">The short version: the games don't sell your personal information, and there's no sign-in, no ads, and no tracking. The only analytics are the update totals described under Game Updates. What you save in a game stays on your device, except what's needed when you choose to play a friend online in HexFleet or play a daily deal in CardTastic. AtlasTastic gets its map from OpenFreeMap, which sees which part of the map is being drawn and your IP address.</p>
       </section>
 
       <section :class="section">
@@ -57,6 +57,13 @@
       </section>
 
       <section :class="section">
+        <h2 :class="heading">Maps in AtlasTastic</h2>
+        <p :class="body">AtlasTastic's map is drawn from tiles, small squares of the map that the game asks OpenFreeMap (tiles.openfreemap.org) for, in the app and in your browser. The globe on its Home screen is drawn from them too, so the first requests go out when you open the game. Each one names the part of the map being drawn and, like any internet request, includes your IP address and standard details such as your browser or app version. It never includes your profiles, progress, or other game data.</p>
+        <p :class="body" class="mt-3">The game never asks for your location or uses it. The part of the map it asks for is the part you're playing on, not where you are. Near Me, which picks the map around you, goes by the region set on your device or in your browser, and so does the map the game starts on the first time.</p>
+        <p :class="body" class="mt-3">OpenFreeMap says its access logs don't keep IP addresses or which part of the map was asked for. When a request fails, its error logs may keep both, and it deletes them after 7 days. If it's attacked or abused, it may keep IP addresses while it investigates, for 30 days at most. Its tiles are delivered through Cloudflare. See <a href="https://openfreemap.org/privacy/" target="_blank" rel="noopener" :class="link">OpenFreeMap's Privacy Policy</a>.</p>
+      </section>
+
+      <section :class="section">
         <h2 :class="heading">Game Updates</h2>
         <p :class="body">When you open one of the mobile apps, it checks for a game update using Expo's update service. That request includes technical details needed to deliver the right update, such as the app version and platform, and a random installation ID that isn't linked to you. If an update fails to start, the next check also reports which update failed and the error it hit, so a broken update can be fixed. Expo uses these checks to give us totals for each update: how many times it launched, how many launches failed, its crash rate, and how many different installs ran it. We use them to see whether an update is working, and we see only the totals, not individual players. Like any internet request, the check also includes your IP address. It never includes your profiles, progress, or other game data. See <a href="https://expo.dev/privacy" target="_blank" rel="noopener" :class="link">Expo's Privacy Policy</a>.</p>
       </section>
@@ -83,7 +90,7 @@
 
       <section :class="section">
         <h2 :class="heading">Children</h2>
-        <p :class="body">The games are made for players of all ages. Played on one device, they collect nothing from anyone. HexFleet's online play and CardTastic's daily leaderboards keep only what's listed above: in HexFleet a name the player picks, which doesn't have to be a real one, and their matches; in CardTastic no name at all, only daily results and, if the player chooses, a tag and color for the leaderboards. There's no chat, and neither asks for contact details.</p>
+        <p :class="body">The games are made for players of all ages. Played on one device, nothing a player types or saves in them is sent to us or anyone else. What does leave the device then is described above: the mobile apps' check for updates, AtlasTastic's requests for its map, and, on the web, the requests any website gets. HexFleet's online play and CardTastic's daily leaderboards keep only what's listed above: in HexFleet a name the player picks, which doesn't have to be a real one, and their matches; in CardTastic no name at all, only daily results and, if the player chooses, a tag and color for the leaderboards. There's no chat, and neither asks for contact details.</p>
       </section>
 
       <section :class="section">
@@ -106,7 +113,7 @@ import { EMULATOR, ONLINE_GAMES, SITE, TASTIC_GAMES } from '~/constants/site'
 import { backLink, body, card, link } from '~/constants/styles'
 import { deleteDataPath } from '~/utils/appLinks'
 
-const UPDATED = 'November 23, 2026'
+const UPDATED = 'December 22, 2026'
 // The Tastic games, then the online games that aren't one of them (HexFleet), so the policy names every game it covers
 const names = [...TASTIC_GAMES.map((g) => g.storeName), ...ONLINE_GAMES.filter((o) => !TASTIC_GAMES.some((g) => g.slug === o.slug)).map((o) => o.name)]
 const storeNames = `${names.slice(0, -1).join(', ')}, and ${names.at(-1)}`

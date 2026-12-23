@@ -187,6 +187,22 @@ describe('privacy, terms and support', () => {
     expect(text).not.toContain('no analytics')
   })
 
+  it("says what AtlasTastic's map requests show OpenFreeMap, that the game never uses a location, and links OpenFreeMap's policy", async () => {
+    const wrapper = await mountSuspended(App, { route: '/privacy' })
+    const text = wrapper.find('main').text()
+    expect(text).toContain('Maps in AtlasTastic')
+    expect(text).toContain('tiles.openfreemap.org')
+    expect(text).toContain('includes your IP address')
+    expect(text).toContain('never asks for your location or uses it')
+    expect(wrapper.find('main a[href="https://openfreemap.org/privacy/"]').exists()).toBe(true)
+  })
+
+  it('never says a game sends nothing at all, since every app checks for updates and AtlasTastic asks for its map', async () => {
+    const text = (await mountSuspended(App, { route: '/privacy' })).find('main').text()
+    expect(text).not.toContain('collect nothing')
+    expect(text).not.toContain("don't sell or share")
+  })
+
   it('says who can see an online name, that online data stays until deleted, and links the delete page', async () => {
     const wrapper = await mountSuspended(App, { route: '/privacy' })
     const text = wrapper.find('main').text()
@@ -303,7 +319,7 @@ describe('site content', () => {
   })
 
   it('lists HexFleet first, then the Tastic games alphabetically', () => {
-    expect(TASTIC_GAMES.map((g) => g.name)).toEqual(['HexFleet', 'AlphaTastic', 'CardTastic', 'DuelTastic', 'PuckTastic'])
+    expect(TASTIC_GAMES.map((g) => g.name)).toEqual(['HexFleet', 'AlphaTastic', 'AtlasTastic', 'CardTastic', 'DuelTastic', 'PuckTastic'])
     const card = readFileSync('scripts/og-image.html', 'utf-8')
     expect([...card.matchAll(/og-icons\/(\w+)\.png/g)].map((m) => m[1])).toEqual(TASTIC_GAMES.map((g) => g.slug))
   })
